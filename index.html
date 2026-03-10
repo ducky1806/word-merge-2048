@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Word Merge 2048 – Learn English Vocabulary</title>
+    <meta name="description" content="Learn English vocabulary by merging word balls! A 2048-inspired physics game with 10 vocabulary themes.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===== WELCOME SCREEN ===== -->
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-logo">
+                <span class="welcome-emoji">🔤</span>
+                <h1 class="welcome-title">Word Merge</h1>
+                <span class="welcome-badge">2048</span>
+            </div>
+            <p class="welcome-desc">Merge word balls to discover new vocabulary!<br>Learn English while having fun 🎉</p>
+            <div class="welcome-features">
+                <div class="feature-item">🎯 <span>Drop & Merge balls</span></div>
+                <div class="feature-item">📚 <span>Learn 200+ words</span></div>
+                <div class="feature-item">🏆 <span>Unlock 10 themes</span></div>
+            </div>
+            <button id="btn-start-game" class="start-btn">🚀 Start Game</button>
+            <p class="welcome-tip">Tip: Merge two same-word balls to level up!</p>
+        </div>
+    </div>
+
+    <!-- ===== THEME SELECTION SCREEN ===== -->
+    <div id="theme-select-screen" class="hidden">
+        <div class="theme-select-content">
+            <h2 class="theme-select-title">🎨 Choose Your Theme</h2>
+            <p class="theme-select-desc">Pick a vocabulary topic to start learning!</p>
+            <div id="theme-select-grid" class="theme-select-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN GAME CONTAINER ===== -->
+    <div id="app" class="hidden">
+
+        <!-- HEADER BAR -->
+        <header id="header">
+            <div class="header-left">
+                <h1 id="game-title">Word Merge</h1>
+                <span class="subtitle">2048</span>
+            </div>
+            <div class="header-center">
+                <div class="score-box">
+                    <span class="score-label">SCORE</span>
+                    <span id="score-value">0</span>
+                </div>
+                <div class="score-box best">
+                    <span class="score-label">BEST</span>
+                    <span id="best-score-value">0</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="btn-collection" class="header-btn" title="Vocabulary Collection">📚</button>
+                <button id="btn-themes" class="header-btn" title="Choose Theme">🎨</button>
+                <button id="btn-restart" class="header-btn" title="Restart">🔄</button>
+            </div>
+        </header>
+
+        <!-- THEME INDICATOR -->
+        <div id="theme-indicator">
+            <span id="current-theme-icon">📏</span>
+            <span id="current-theme-name">Size</span>
+            <div id="next-ball-preview">
+                <span class="preview-label">NEXT</span>
+                <div id="preview-ball"></div>
+            </div>
+        </div>
+
+        <!-- GAME CANVAS AREA -->
+        <div id="game-wrapper">
+            <canvas id="game-canvas"></canvas>
+            <!-- Danger line indicator -->
+            <div id="danger-line"></div>
+            <!-- Drop guide line -->
+            <div id="drop-guide"></div>
+        </div>
+
+        <!-- WORD INFO POPUP (shown on merge) -->
+        <div id="word-popup" class="hidden">
+            <div class="popup-level"></div>
+            <div class="popup-word"></div>
+            <div class="popup-meaning"></div>
+            <div class="popup-example"></div>
+        </div>
+
+        <!-- SCORE POPUP (floating +points) -->
+        <div id="score-popup-container"></div>
+
+        <!-- ===== GAME OVER OVERLAY ===== -->
+        <div id="game-over-overlay" class="hidden">
+            <div class="game-over-card">
+                <h2>Game Over!</h2>
+                <div class="final-score">
+                    <span class="final-label">Final Score</span>
+                    <span id="final-score-value">0</span>
+                </div>
+                <div class="words-learned">
+                    <span class="final-label">Words Learned</span>
+                    <span id="words-learned-value">0</span>
+                </div>
+                <div class="highest-word">
+                    <span class="final-label">Highest Word</span>
+                    <span id="highest-word-value">—</span>
+                </div>
+                <button id="btn-play-again" class="primary-btn">Play Again</button>
+                <button id="btn-change-theme" class="secondary-btn">Change Theme</button>
+            </div>
+        </div>
+
+        <!-- ===== THEME SELECTOR PANEL (in-game) ===== -->
+        <div id="theme-panel" class="panel hidden">
+            <div class="panel-backdrop"></div>
+            <div class="panel-content">
+                <div class="panel-header">
+                    <h2>Choose a Theme</h2>
+                    <button class="close-btn" id="close-themes">✕</button>
+                </div>
+                <div id="theme-list" class="theme-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== VOCABULARY COLLECTION PANEL ===== -->
+        <div id="collection-panel" class="panel hidden">
+            <div class="panel-backdrop"></div>
+            <div class="panel-content collection-content">
+                <div class="panel-header">
+                    <h2>📚 Vocabulary Collection</h2>
+                    <button class="close-btn" id="close-collection">✕</button>
+                </div>
+                <div id="collection-theme-tabs">
+                    <!-- Populated by JS -->
+                </div>
+                <div id="collection-words">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
